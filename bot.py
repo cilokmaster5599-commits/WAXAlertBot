@@ -152,8 +152,7 @@ async def button_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await query.answer()
 
     if query.data == "price":
-        await query.edit_message_text("💹 Fetching WAX price...")
-        await price_command(query, context)
+        await query.edit_message_text("💹 Use /price to get the latest WAX price with chart.")
     elif query.data == "alert":
         await query.edit_message_text("🔔 Use /alert <price> to set a price alert.\nExample: /alert 0.05")
 
