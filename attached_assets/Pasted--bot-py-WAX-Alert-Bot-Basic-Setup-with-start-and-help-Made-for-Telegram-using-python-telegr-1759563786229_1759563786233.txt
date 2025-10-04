@@ -1,0 +1,96 @@
+# bot.py
+# WAX Alert Bot – Basic Setup with /start and /help
+# Made for Telegram using python-telegram-bot library
+
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+
+# Ganti token ini dengan token bot kamu dari BotFather
+BOT_TOKEN = "7778419950:AAEsGHED39TY9KdYO5-K40qatXBNW9O44ac"
+
+# 🟢 /start command
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    welcome_message = (
+        "👋 *Welcome to Wax Alert Bot!*\n\n"
+        "Stay ahead of the WAX market with your personal assistant.\n\n"
+        "Here’s what I can do for you:\n\n"
+        "🔔 Get *real-time WAX price updates* and instant alerts\n"
+        "📈 Set and manage your *custom price notifications*\n\n"
+        "Type /help to explore all commands 🚀"
+    )
+
+    # Tombol interaktif
+    keyboard = [
+        [InlineKeyboardButton("📊 Check WAX Price", callback_data="price")],
+        [InlineKeyboardButton("🔔 Set Alert", callback_data="alert")],
+    ]
+    reply_markup = InlineKeyboardMarkup(keyboard)
+
+    await update.message.reply_text(
+        welcome_message, parse_mode="Markdown", reply_markup=reply_markup
+    )
+
+# 🟢 /help command
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    help_text = (
+        "📘 *Wax Alert Bot Commands:*\n\n"
+        "/start – Start the bot and see welcome info\n"
+        "/help – Show all available commands\n"
+        "/price – Get the latest WAX price (from coingecko https://api.coingecko.com/api/v3/coins/wax/market_chart?vs_currency=usd&hours=24 )\n"
+        "/alert – Set or view your price alerts\n"
+        "⚠️ If you experience delays or missing data, "
+        "it might be due to server downtime or network issues 🙏"
+    )
+    await update.message.reply_text(help_text, parse_mode="Markdown")
+
+# 🟢 Callback for button clicks (optional placeholder)
+async def button_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    query = update.callback_query
+    await query.answer()
+
+    if query.data == "price":
+        await query.edit_message_text("💹 Use /price to get the latest WAX price.")
+    elif query.data == "alert":
+        await query.edit_message_text("🔔 Use /alert to manage your price alerts.")
+Pisahkan waktu & harga
+        times = [datetime.datetime.fromtimestamp(p[0]/1000) for p in prices]
+        values = [p[1] for p in prices]
+
+        # make grafic
+        plt.figure(figsize=(8,4))
+        plt.plot(times, values, label="WAX Price (USD)", color="blue")
+        plt.title("WAX Price - Last 7 Days")
+        plt.xlabel("Date")
+        plt.ylabel("Price (USD)")
+        plt.legend()
+        plt.grid(True)
+
+        # save image
+        chart_path = "wax_chart.png"
+        plt.savefig(chart_path)
+        plt.close()
+
+        # send image to user 
+        with open(chart_path, "rb") as chart:
+            await update.message.reply_photo(chart)
+
+    except Exception as e:
+        await update.message.reply_text("❌ Failed to fetch WAX price or chart.")
+
+# 🟢 Main setup
+def main():
+    app = ApplicationBuilder().token(BOT_TOKEN).build()
+
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("help", help_command))
+
+    # Tombol interaktif
+    from telegram.ext import CallbackQueryHandler
+    app.add_handler(CallbackQueryHandler(button_callback))
+
+    print("✅ Wax Alert Bot is running...")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
+
