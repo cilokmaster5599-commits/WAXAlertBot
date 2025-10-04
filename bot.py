@@ -184,8 +184,11 @@ async def check_alerts(app):
         
         await asyncio.sleep(60)
 
+async def post_init(application):
+    asyncio.create_task(check_alerts(application))
+
 def main():
-    app = ApplicationBuilder().token(BOT_TOKEN).build()
+    app = ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()
 
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("help", help_command))
@@ -194,8 +197,6 @@ def main():
     app.add_handler(CommandHandler("alerts", view_alerts))
     app.add_handler(CommandHandler("remove", remove_alert))
     app.add_handler(CallbackQueryHandler(button_callback))
-
-    asyncio.create_task(check_alerts(app))
 
     print("✅ Wax Alert Bot is running...")
     app.run_polling()
