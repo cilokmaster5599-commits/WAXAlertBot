@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes, CallbackQueryHandler
 
-BOT_TOKEN = "7778419950:AAEsGHED39TY9KdYO5-K40qatXBNW9O44ac"
+BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 
 user_alerts = {}
 
